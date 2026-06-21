@@ -1,0 +1,1 @@
+# SentinelCam Core Package

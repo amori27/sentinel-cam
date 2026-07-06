@@ -1,35 +1,57 @@
-# Contributing to SentinelCam
+# Contributing
 
-Thank you for your interest in contributing to SentinelCam! We welcome pull requests, bug reports, and suggestions.
+Thank you for your interest in contributing! We welcome contributions from everyone.
+
+## How to Contribute
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## Development Setup
+
+```bash
+# Clone your fork
+git clone https://github.com/YOUR_USERNAME/sentinel-cam.git
+cd sentinel-cam
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Install dev dependencies
+pip install -r requirements-dev.txt
+```
+
+## Code Standards
+
+- Follow PEP 8 style guide
+- Write type hints for all functions
+- Include docstrings for public APIs
+- Keep functions focused and single-purpose
+- Add unit tests for new functionality
+- Ensure all tests pass before submitting
+
+## Testing
+
+```bash
+pytest tests/ -v
+pytest tests/ --cov=src
+```
+
+## Pull Request Process
+
+1. Update README.md with details of changes if needed
+2. Update CHANGELOG.md with your changes
+3. Ensure CI passes (lint, type-check, test)
+4. Get at least one review approval
+5. Squash commits before merge
 
 ## Code of Conduct
 
-By participating in this project, you agree to abide by our [Code of Conduct](CODE_OF_CONDUCT.md).
+Please read and follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
-## How Can I Contribute?
+## Questions?
 
-### Reporting Bugs
-- Search existing issues to verify the bug has not been reported.
-- Open a new issue with a clear title and description, detailing steps to reproduce, expected behavior, and actual behavior. Include relevant log outputs.
-
-### Suggesting Enhancements
-- Open a new issue outlining the feature request, why it would be beneficial, and how it might be designed or implemented.
-
-### Pull Requests
-1. Fork the repository and create your branch from `main`.
-2. Install development dependencies:
-   ```bash
-   pip install -e .[dev]
-   ```
-3. If you've added code that should be tested, add tests.
-4. Ensure all tests pass:
-   ```bash
-   python -m unittest discover -s tests
-   ```
-5. Format your code using `black` and lint with `ruff`.
-6. Submit a pull request detailing the changes and linking to any relevant issues.
-
-## Style Guidelines
-- Follow standard PEP 8 coding conventions.
-- Provide type hints for all public functions, classes, and methods.
-- Document classes and modules with descriptive docstrings.
+Open a [Discussion](https://github.com/amori27/sentinel-cam/discussions) or [Issue](https://github.com/amori27/sentinel-cam/issues).

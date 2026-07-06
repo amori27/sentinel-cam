@@ -2,25 +2,40 @@
 
 ## Supported Versions
 
-We actively support and patch the following versions of SentinelCam:
+We release patches for security vulnerabilities. Below is the support status:
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 1.0.x   | :white_check_mark: |
-| < 1.0.0 | :x:                |
+| Version | Supported |
+|---------|-----------|
+| 1.x     | ✅ Active |
+| < 1.0   | ❌ No     |
 
 ## Reporting a Vulnerability
 
-We take the security of SentinelCam seriously. If you find any security vulnerabilities or exposures, please do not open a public issue. Instead, follow these steps:
+We take security seriously. If you discover a vulnerability, **do not** open a public issue.
 
-1. Send an email to **security@sentinelcam.io** with details of the vulnerability.
-2. Include a description of the issue, steps to reproduce, and any potential exploits or proof of concepts.
-3. We will acknowledge receipt of your report within 48 hours and work with you to coordinate a patch and release timeline.
+**Report privately via email:** amir.asaad@gmail.com
 
-## Guardrails Built into SentinelCam
+Please include:
+- Description of the vulnerability
+- Steps to reproduce
+- Affected versions
+- Potential impact
+- Suggested fix (if any)
 
-To prevent common vulnerabilities in surveillance systems, SentinelCam implements the following controls:
-- **Telegram Chat ID Verification**: The bot ignores all requests coming from unauthorized Chat IDs, preventing command injection and unauthorized feed viewing.
-- **RTSP URL Validation**: Dynamic RTSP stream URL playback uses strict regex verification prior to execution.
-- **Secure Subprocess Invocation**: Subprocess calls (e.g., FFmpeg) are executed as arrays without `shell=True` to eliminate shell command injection risks.
-- **Path Traversal Shield**: Recording structures are restricted to predefined local date-structured directories.
+You should receive a response within 48 hours. If not, follow up.
+
+## Disclosure Policy
+
+- We will acknowledge receipt within 48 hours
+- We will verify and assess impact within 5 business days
+- We will release a fix based on severity
+- We will notify you when the fix is released
+- We will credit you in the release notes (optional)
+
+## Recommendations
+
+- Keep dependencies updated
+- Use environment variables for secrets (see `.env.example`)
+- Never commit API keys, tokens, or passwords
+- Run security audits regularly: `pip-audit`
+- Enable GitHub Dependabot for automated dependency scanning

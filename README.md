@@ -1,10 +1,5 @@
 # SentinelCam 🛡️
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python Version](https://img.shields.io/badge/python-3.8%2B-blue.svg)](setup.py)
-[![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)](#)
-[![Security Policy](https://img.shields.io/badge/security-policy-success.svg)](SECURITY.md)
-
 SentinelCam is a production-grade, lightweight, and local-first motion surveillance system integrated directly with a Telegram notification bot. Written in modern Python, it runs background subtraction analysis on live webcam feeds, records video asynchronously to prevent frame drops, and delivers real-time alerts, snaps, clips, and activity heatmaps directly to your chat.
 
 ---

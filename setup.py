@@ -1,9 +1,9 @@
-from setuptools import setup, find_packages
+from setuptools import find_packages, setup
 
 setup(
     name="sentinel_cam",
     version="1.0.0",
-    description="SentinelCam: Lightweight, production-grade motion surveillance system with Telegram notification bot",
+    description="SentinelCam: Motion surveillance system with Telegram notification bot",
     author="SentinelCam Maintainers",
     url="https://github.com/user/sentinel-cam",
     packages=find_packages(),

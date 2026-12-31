@@ -1,11 +1,12 @@
-import os
-import time
-import queue
 import logging
+import os
+import queue
+import shutil
 import subprocess
 import threading
-import shutil
-from typing import Tuple, Optional
+import time
+from typing import Tuple
+
 import cv2
 import numpy as np
 
@@ -23,10 +24,7 @@ class VideoRecorder(threading.Thread):
         self.running = True
         self.frame_queue: queue.Queue = queue.Queue(maxsize=fps * 10)  # Max 10 seconds of buffer
         self.writer = cv2.VideoWriter(
-            path,
-            cv2.VideoWriter_fourcc(*'mp4v'),
-            self.fps,
-            self.frame_size
+            path, cv2.VideoWriter_fourcc(*"mp4v"), self.fps, self.frame_size
         )
         self.start_time = 0.0
         self.duration = 0.0
@@ -93,24 +91,26 @@ def merge_audio_video(video_path: str, audio_path: str, output_path: str) -> boo
         return False
 
     cmd = [
-        "ffmpeg", "-y",
-        "-i", video_path,
-        "-i", audio_path,
-        "-c:v", "copy",
-        "-c:a", "aac",
-        "-b:a", "128k",
+        "ffmpeg",
+        "-y",
+        "-i",
+        video_path,
+        "-i",
+        audio_path,
+        "-c:v",
+        "copy",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "128k",
         "-shortest",
-        output_path
+        output_path,
     ]
 
     try:
         logger.info(f"Merging audio/video: {video_path} + {audio_path} -> {output_path}")
         result = subprocess.run(
-            cmd,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            timeout=30.0
+            cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=30.0
         )
         if result.returncode == 0:
             logger.info("Audio/video merge successful.")

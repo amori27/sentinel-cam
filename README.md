@@ -1,10 +1,10 @@
-# SentinelCam 🛡️
+# SentinelCam 
 
-SentinelCam is a production-grade, lightweight, and local-first motion surveillance system integrated directly with a Telegram notification bot. Written in modern Python, it runs background subtraction analysis on live webcam feeds, records video asynchronously to prevent frame drops, and delivers real-time alerts, snaps, clips, and activity heatmaps directly to your chat.
+SentinelCam is a lightweight, local-first motion surveillance system integrated directly with a Telegram notification bot. Written in modern Python, it runs background subtraction analysis on live webcam feeds, records video asynchronously to prevent frame drops, and delivers real-time alerts, snaps, clips, and activity heatmaps directly to your chat.
 
 ---
 
-## Key Features ⚡
+## Key Features 
 
 - **Advanced Motion Detection**: Configurable KNN or MOG2 background subtractor algorithms with morphology filtering to minimize noise and shadows.
 - **Asynchronous Queue Recorder**: Prevents frame capture drops during high CPU spikes by writing video frames in a separate worker thread.
@@ -17,7 +17,7 @@ SentinelCam is a production-grade, lightweight, and local-first motion surveilla
 
 ---
 
-## System Architecture 🏗️
+## System Architecture 
 
 ```mermaid
 graph TD
@@ -32,7 +32,7 @@ graph TD
 
 ---
 
-## Installation ⚙️
+## Installation 
 
 ### 1. System Requirements
 
@@ -52,7 +52,7 @@ brew install ffmpeg portaudio
 Clone the repository and install the dependencies in editable mode:
 
 ```bash
-git clone https://github.com/yourusername/sentinel-cam.git
+git clone https://github.com/amori27/sentinel-cam.git
 cd sentinel-cam
 pip install -e .
 ```
@@ -65,7 +65,7 @@ pip install -e .[dev]
 
 ---
 
-## Configuration 🔧
+## Configuration 
 
 Copy the configuration template and populate it with your Telegram bot token and personal chat ID:
 
@@ -89,7 +89,7 @@ FILE_RETENTION_DAYS=7
 
 ---
 
-## Usage 🚀
+## Usage 
 
 ### Running the Surveillance Bot
 
@@ -117,7 +117,7 @@ SentinelCam will listen to commands sent in your authorized Telegram chat:
 
 ---
 
-## API Reference 📚
+## API Reference 
 
 SentinelCam is structured as a modular library.
 
@@ -139,7 +139,7 @@ motion_detected, mask, boxes = detector.process_frame(frame)
 
 ---
 
-## Troubleshooting 🔍
+## Troubleshooting 
 
 - **PyAudio install fails**: Ensure the system package `portaudio19-dev` (or `portaudio` on macOS) is installed before running `pip install`. SentinelCam will automatically run in video-only mode if PyAudio is missing.
 - **Webcam fails to open**: Check if another application is using the camera index (typically `0`). You can override the camera source inside `.env` by setting `CAMERA_SOURCE=1` (or specifying an RTSP URL).
@@ -147,7 +147,7 @@ motion_detected, mask, boxes = detector.process_frame(frame)
 
 ---
 
-## Roadmap 🗺️
+## Roadmap 
 
 - [ ] Support object detection (YOLOv8 integration) for human/pet classification.
 - [ ] Implement multi-camera support.
@@ -156,12 +156,12 @@ motion_detected, mask, boxes = detector.process_frame(frame)
 
 ---
 
-## Contributing 🤝
+## Contributing 
 
 Contributions are welcome! Please read our [Contributing Guidelines](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md) before submitting pull requests.
 
 ---
 
-## License 📄
+## License 
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

@@ -1,7 +1,9 @@
 import os
 import time
 import unittest
+
 import numpy as np
+
 from sentinel_cam.core.recorder import VideoRecorder, merge_audio_video
 from sentinel_cam.utils.audio import AudioRecorder
 
@@ -47,12 +49,14 @@ class TestRecorders(unittest.TestCase):
         recorder.start()
         time.sleep(0.1)
         recorder.stop()
-        
+
         # Whether the file was written depends on PyAudio/mic availability on the system.
         # But the thread should terminate cleanly without raising exceptions.
         self.assertFalse(recorder.is_alive())
 
     def test_merge_utility_no_files(self):
         # Merge should return False if files don't exist
-        success = merge_audio_video("non_existent_vid.mp4", "non_existent_aud.wav", self.merged_path)
+        success = merge_audio_video(
+            "non_existent_vid.mp4", "non_existent_aud.wav", self.merged_path
+        )
         self.assertFalse(success)

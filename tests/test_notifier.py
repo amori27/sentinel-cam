@@ -1,6 +1,7 @@
 import unittest
-from unittest.mock import patch, MagicMock
-from sentinel_cam.notifier.telegram import TelegramNotifier, URL_REGEX
+from unittest.mock import MagicMock, patch
+
+from sentinel_cam.notifier.telegram import URL_REGEX, TelegramNotifier
 
 
 class TestTelegramNotifier(unittest.TestCase):
@@ -17,12 +18,12 @@ class TestTelegramNotifier(unittest.TestCase):
         mock_post.return_value = mock_response
 
         success = self.notifier.send_message("Hello Test", parse_mode="Markdown")
-        
+
         self.assertTrue(success)
         mock_post.assert_called_once_with(
             f"https://api.telegram.org/bot{self.token}/sendMessage",
             json={"chat_id": self.chat_id, "text": "Hello Test", "parse_mode": "Markdown"},
-            timeout=10.0
+            timeout=10.0,
         )
 
     @patch("requests.post")
@@ -33,7 +34,7 @@ class TestTelegramNotifier(unittest.TestCase):
         mock_post.return_value = mock_response
 
         success = self.notifier.send_message("Fail Test")
-        
+
         self.assertFalse(success)
 
     @patch("os.path.exists")
@@ -57,13 +58,13 @@ class TestTelegramNotifier(unittest.TestCase):
             "rtsp://192.168.1.100:554/stream1",
             "http://example.com/live/stream.m3u8",
             "https://stream.server.io/feed",
-            "rtmp://localhost/live/app"
+            "rtmp://localhost/live/app",
         ]
         invalid_urls = [
             "rtsp:192.168.1.100",
             "/local/file/path.mp4",
             "just_some_random_text",
-            "http:example.com"
+            "http:example.com",
         ]
 
         for url in valid_urls:

@@ -1,5 +1,7 @@
 import unittest
+
 import numpy as np
+
 from sentinel_cam.core.detector import MotionDetector
 
 
@@ -10,7 +12,7 @@ class TestMotionDetector(unittest.TestCase):
         self.detector = MotionDetector(
             algorithm="KNN",
             motion_threshold=100,  # low threshold for test
-            frame_size=self.frame_size
+            frame_size=self.frame_size,
         )
 
     def test_detector_no_motion(self):
@@ -18,11 +20,11 @@ class TestMotionDetector(unittest.TestCase):
         for _ in range(5):
             frame = np.zeros((480, 640, 3), dtype=np.uint8)
             motion_detected, thresh, boxes = self.detector.process_frame(frame)
-            
+
         # The 6th frame with no change should report no motion
         frame = np.zeros((480, 640, 3), dtype=np.uint8)
         motion_detected, thresh, boxes = self.detector.process_frame(frame)
-        
+
         self.assertFalse(motion_detected)
         self.assertEqual(len(boxes), 0)
 
@@ -77,8 +79,10 @@ class TestMotionDetector(unittest.TestCase):
         frame = np.zeros((480, 640, 3), dtype=np.uint8)
         boxes = [(10, 20, 50, 60)]
         annotated = self.detector.draw_annotations(frame, boxes)
-        
+
         # Bounding box should have drawn something on the frame (not pure black anymore)
         self.assertGreater(np.sum(annotated), 0.0)
         self.assertEqual(annotated.shape, (480, 640, 3))
+
+
 unitTest = True

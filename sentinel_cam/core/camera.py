@@ -1,7 +1,8 @@
-import time
 import logging
 import threading
-from typing import Tuple, Union, Optional
+import time
+from typing import Optional, Tuple, Union
+
 import cv2
 import numpy as np
 
@@ -19,7 +20,7 @@ class CameraManager:
         self.frame_width = 640
         self.frame_height = 480
         self.frame_size = (self.frame_width, self.frame_height)
-        
+
         self.initialize_camera()
 
     def initialize_camera(self) -> bool:
@@ -27,18 +28,18 @@ class CameraManager:
         with self.lock:
             if self.cap is not None:
                 self.cap.release()
-                
+
             logger.info(f"Initializing camera source: {self.source}")
             self.cap = cv2.VideoCapture(self.source)
             if not self.cap.isOpened():
                 logger.error(f"Failed to open camera source: {self.source}")
                 return False
-                
+
             # Optimize camera parameters
             self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
             self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
             self.cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)  # Minimize latency buffer
-            
+
             self.frame_width = int(self.cap.get(cv2.CAP_PROP_FRAME_WIDTH))
             self.frame_height = int(self.cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
             self.frame_size = (self.frame_width, self.frame_height)

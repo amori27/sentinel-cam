@@ -1,5 +1,6 @@
 import logging
 from typing import List, Tuple
+
 import cv2
 import numpy as np
 
@@ -9,8 +10,13 @@ logger = logging.getLogger("sentinel_cam.detector")
 class MotionDetector:
     """Handles background subtraction, motion contour detection, bounding boxes, and activity heatmaps."""
 
-    def __init__(self, algorithm: str = "KNN", motion_threshold: int = 2500,
-                 frame_size: Tuple[int, int] = (640, 480), heatmap_decay: float = 0.95):
+    def __init__(
+        self,
+        algorithm: str = "KNN",
+        motion_threshold: int = 2500,
+        frame_size: Tuple[int, int] = (640, 480),
+        heatmap_decay: float = 0.95,
+    ):
         self.algorithm = algorithm.upper()
         self.motion_threshold = motion_threshold
         self.frame_width, self.frame_height = frame_size
@@ -29,7 +35,9 @@ class MotionDetector:
         # Initialize heatmap
         self.heatmap = np.zeros((self.frame_height, self.frame_width), dtype=np.float32)
 
-    def process_frame(self, frame: np.ndarray) -> Tuple[bool, np.ndarray, List[Tuple[int, int, int, int]]]:
+    def process_frame(
+        self, frame: np.ndarray
+    ) -> Tuple[bool, np.ndarray, List[Tuple[int, int, int, int]]]:
         """
         Processes a single frame for motion detection.
         Returns:
@@ -71,7 +79,9 @@ class MotionDetector:
         # Add the binary threshold map (cast to float)
         self.heatmap = cv2.add(self.heatmap, thresh_mask.astype(np.float32))
 
-    def generate_heatmap_image(self, background_frame: np.ndarray = None, alpha: float = 0.5) -> np.ndarray:
+    def generate_heatmap_image(
+        self, background_frame: np.ndarray = None, alpha: float = 0.5
+    ) -> np.ndarray:
         """
         Generates a colored JET-colormap image representing the motion heatmap.
         Optionally blends the heatmap image with a background frame.
@@ -83,18 +93,25 @@ class MotionDetector:
         if background_frame is not None:
             # Resize background_frame if it doesn't match heatmap size
             if background_frame.shape[:2] != (self.frame_height, self.frame_width):
-                background_frame = cv2.resize(background_frame, (self.frame_width, self.frame_height))
+                background_frame = cv2.resize(
+                    background_frame, (self.frame_width, self.frame_height)
+                )
             # Blend
             blended = cv2.addWeighted(heatmap_color, alpha, background_frame, 1 - alpha, 0)
             return blended
 
         return heatmap_color
 
-    def draw_annotations(self, frame: np.ndarray, bounding_boxes: List[Tuple[int, int, int, int]],
-                         box_color: Tuple[int, int, int] = (0, 0, 255), thickness: int = 2) -> np.ndarray:
+    def draw_annotations(
+        self,
+        frame: np.ndarray,
+        bounding_boxes: List[Tuple[int, int, int, int]],
+        box_color: Tuple[int, int, int] = (0, 0, 255),
+        thickness: int = 2,
+    ) -> np.ndarray:
         """Draws bounding boxes and labels on a copy of the frame."""
         annotated_frame = frame.copy()
-        for (x, y, w, h) in bounding_boxes:
+        for x, y, w, h in bounding_boxes:
             cv2.rectangle(annotated_frame, (x, y), (x + w, y + h), box_color, thickness)
             cv2.putText(
                 annotated_frame,
@@ -103,7 +120,7 @@ class MotionDetector:
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.5,
                 box_color,
-                2
+                2,
             )
         return annotated_frame
 

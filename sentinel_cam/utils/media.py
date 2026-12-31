@@ -1,8 +1,9 @@
 import logging
 from typing import List
+
 import cv2
-import numpy as np
 import imageio
+import numpy as np
 
 logger = logging.getLogger("sentinel_cam.media")
 
@@ -40,8 +41,9 @@ def save_gif(frames: List[np.ndarray], path: str, fps: int = 20) -> bool:
         return False
 
 
-def add_video_overlay(input_path: str, output_path: str, speed_factor: float = 1.0,
-                      status_text: str = "Active") -> bool:
+def add_video_overlay(
+    input_path: str, output_path: str, speed_factor: float = 1.0, status_text: str = "Active"
+) -> bool:
     """Reads a video, draws overlay text (speed, timestamp) on each frame, and writes to a new video."""
     try:
         cap = cv2.VideoCapture(input_path)
@@ -52,7 +54,7 @@ def add_video_overlay(input_path: str, output_path: str, speed_factor: float = 1
         fps = cap.get(cv2.CAP_PROP_FPS)
         width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
         height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-        fourcc = cv2.VideoWriter_fourcc(*'mp4v')
+        fourcc = cv2.VideoWriter_fourcc(*"mp4v")
 
         writer = cv2.VideoWriter(output_path, fourcc, fps, (width, height))
         if not writer.isOpened():
@@ -74,7 +76,7 @@ def add_video_overlay(input_path: str, output_path: str, speed_factor: float = 1
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.7,
                 (0, 255, 255),
-                2
+                2,
             )
             cv2.putText(
                 frame,
@@ -83,7 +85,7 @@ def add_video_overlay(input_path: str, output_path: str, speed_factor: float = 1
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.7,
                 (0, 255, 255),
-                2
+                2,
             )
             cv2.putText(
                 frame,
@@ -92,7 +94,7 @@ def add_video_overlay(input_path: str, output_path: str, speed_factor: float = 1
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.6,
                 (0, 255, 0),
-                2
+                2,
             )
 
             writer.write(frame)

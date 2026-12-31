@@ -1,7 +1,7 @@
+import datetime
+import logging
 import os
 import shutil
-import logging
-import datetime
 from typing import Tuple
 
 logger = logging.getLogger("sentinel_cam.helpers")
@@ -49,7 +49,9 @@ def cleanup_old_directories(base_dir: str, retention_days: int) -> int:
     cutoff = datetime.datetime.now() - datetime.timedelta(days=retention_days)
     deleted_count = 0
 
-    logger.info(f"Starting cleanup of recordings older than {retention_days} days (cutoff: {cutoff.date()}).")
+    logger.info(
+        f"Starting cleanup of recordings older than {retention_days} days (cutoff: {cutoff.date()})."
+    )
 
     try:
         for folder in os.listdir(base_dir):

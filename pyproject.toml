@@ -8,8 +8,11 @@ target-version = ['py38']
 
 [tool.ruff]
 line-length = 100
+
+[tool.ruff.lint]
 select = ["E", "F", "W", "I"]
-ignore = []
+# Line length is enforced by black.
+ignore = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

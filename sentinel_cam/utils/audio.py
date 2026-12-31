@@ -1,11 +1,12 @@
-import time
-import wave
 import logging
 import threading
+import time
+import wave
 from typing import List, Optional
 
 try:
     import pyaudio
+
     PYAUDIO_AVAILABLE = True
 except ImportError:
     PYAUDIO_AVAILABLE = False
@@ -57,7 +58,7 @@ class AudioRecorder(threading.Thread):
                 channels=self.channels,
                 rate=self.rate,
                 input=True,
-                frames_per_buffer=self.chunk
+                frames_per_buffer=self.chunk,
             )
 
             while self.running:
@@ -75,11 +76,11 @@ class AudioRecorder(threading.Thread):
             self._audio.terminate()
 
             # Save frames as WAV file
-            with wave.open(self.path, 'wb') as wf:
+            with wave.open(self.path, "wb") as wf:
                 wf.setnchannels(self.channels)
                 wf.setsampwidth(self._audio.get_sample_size(pyaudio.paInt16))
                 wf.setframerate(self.rate)
-                wf.writeframes(b''.join(self.frames))
+                wf.writeframes(b"".join(self.frames))
 
             self.duration = time.time() - self.start_time
             logger.info(f"Audio recording saved: {self.path} ({self.duration:.1f}s)")
